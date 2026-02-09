@@ -45,6 +45,14 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    // Check if user has a password (OAuth users may not)
+    if (!user.passwordHash) {
+      return NextResponse.json(
+        { error: 'This account uses Google sign-in. Please use the Google button to log in.' },
+        { status: 401 }
+      )
+    }
+
     // Compare password with stored hash
     const passwordValid = await comparePassword(password, user.passwordHash)
     if (!passwordValid) {

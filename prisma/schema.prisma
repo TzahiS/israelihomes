@@ -13,15 +13,20 @@ datasource db {
 model User {
   id            String    @id @default(uuid())
   email         String    @unique
-  passwordHash  String
+  passwordHash  String?   // Optional for OAuth users
   fullName      String
   phone         String?
   emailVerified DateTime?
   verifyToken   String?   @unique
   verifyExpiry  DateTime?
+  image         String?   // Profile picture from OAuth
+  provider      String    @default("EMAIL") // EMAIL, GOOGLE
+  providerId    String?   // OAuth provider's user ID
   role          Role      @default(USER)
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
+
+  @@index([provider, providerId])
 }
 
 enum Role {

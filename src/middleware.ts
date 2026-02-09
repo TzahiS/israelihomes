@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getSessionUser } from '@/lib/auth'
+import { getSessionUser } from '@/lib/edge-auth'
 
 // Protected routes that require authentication
 const protectedRoutes = [
@@ -16,6 +16,7 @@ const publicRoutes = [
   '/login',
   '/verify-email',
   '/listings',
+  '/auth/callback',
 ]
 
 // API routes that don't require authentication
@@ -23,6 +24,13 @@ const publicApiRoutes = [
   '/api/auth/login',
   '/api/auth/register',
   '/api/auth/verify-email',
+  '/api/auth/oauth/session',
+  '/api/auth/signin',
+  '/api/auth/signout',
+  '/api/auth/callback',
+  '/api/auth/session',
+  '/api/auth/csrf',
+  '/api/auth/providers',
 ]
 
 /**

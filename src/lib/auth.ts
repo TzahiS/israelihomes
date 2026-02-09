@@ -1,7 +1,6 @@
 import { JWTPayload, SignJWT, jwtVerify } from 'jose'
 import { NextRequest, NextResponse } from 'next/server'
 import bcrypt from 'bcrypt'
-import { prisma } from './db'
 
 // JWT Configuration
 const JWT_SECRET = process.env.JWT_SECRET
@@ -149,11 +148,42 @@ export function clearAuthCookies(response: NextResponse): void {
 }
 
 /**
- * Extract and verify session user from request cookies
+ * Extract and verify session user from request cookies (without database lookup)
+ * This is suitable for Edge runtime / middleware use
  * @param request - NextRequest object containing cookies
  * @returns Promise resolving to UserPayload if valid session, null otherwise
  */
 export async function getSessionUser(request: NextRequest): Promise<UserPayload | null> {
+  try {
+    // Try access token first
+    const accessToken = request.cookies.get('accessToken')?.value
+    if (accessToken) {
+      const payload = await verifyToken(accessToken)
+      if (payload && typeof payload.userId === 'string' && typeof payload.email === 'string') {
+        return {
+          userId: payload.userId,
+          email: payload.email,
+        }
+      }
+    }
+
+    // For middleware, we only check access token
+    // If access token is invalid but refresh token exists, the user will be redirected to login
+    // The login flow or API routes will handle refresh token verification with database access
+    return null
+  } catch (error) {
+    // Any error in session retrieval means no valid session
+    return null
+  }
+}
+
+/**
+ * Extract and verify session user from request cookies (with database lookup for refresh token)
+ * Use this in API routes where Prisma is available
+ * @param request - NextRequest object containing cookies
+ * @returns Promise resolving to UserPayload if valid session, null otherwise
+ */
+export async function getSessionUserWithRefresh(request: NextRequest): Promise<UserPayload | null> {
   try {
     // Try access token first
     const accessToken = request.cookies.get('accessToken')?.value
@@ -172,6 +202,8 @@ export async function getSessionUser(request: NextRequest): Promise<UserPayload 
     if (refreshToken) {
       const payload = await verifyToken(refreshToken)
       if (payload && typeof payload.userId === 'string') {
+        // Dynamic import for Prisma (not Edge-compatible)
+        const { prisma } = await import('./db')
         // Fetch user from database to get current email
         const user = await prisma.user.findUnique({
           where: { id: payload.userId },
