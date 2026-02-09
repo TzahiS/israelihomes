@@ -12,28 +12,28 @@ See: .planning/flickering-tumbling-goblet.md (updated 2026-02-03)
 ## Current Position
 
 Phase: 1 of 5 (User Authentication & Profiles)
-Plan: 1 of 15 in current phase
+Plan: 2 of 15 in current phase
 Status: In progress
-Last activity: 2026-02-09 — Completed 01-01 user registration with email verification
+Last activity: 2026-02-09 — Completed 01-02 session management with JWT
 
-Progress: [█░░░░░░░░░] 7%
+Progress: [█░░░░░░░░░] 13%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
-- Average duration: 60 min
-- Total execution time: 1.0 hours
+- Total plans completed: 2
+- Average duration: 41.5 min
+- Total execution time: 1.38 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-user-authentication-profiles | 1 | 60 min | 60 min |
+| 01-user-authentication-profiles | 2 | 83 min | 41.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 60 min (01-01)
-- Trend: Stable
+- Last 5 plans: 60 min (01-01), 23 min (01-02)
+- Trend: Improving
 
 *Updated after each plan completion*
 
@@ -50,6 +50,11 @@ Recent decisions affecting current work:
 - [01-01]: 24-hour token expiry for email verification
 - [01-01]: Non-blocking email send on registration (log errors, don't throw)
 - [01-01]: Password requirements: 8+ chars, 1 uppercase, 1 number
+- [01-02]: Access token: 15 min, Refresh token: 7 days (30 days with remember me)
+- [01-02]: Email verification gate before login with 403 response
+- [01-02]: Generic error messages for invalid credentials to prevent email enumeration
+- [01-02]: Protected routes: /dashboard, /profile, /listings/new, /messages
+- [01-02]: httpOnly cookies with sameSite=lax for CSRF protection
 - [Phase 4]: Real-time translation is required for seamless Hebrew/English use
 - [Phase 3]: Map must load under 2s even with 100+ listings — performance critical
 
@@ -63,6 +68,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-09 11:02
-Stopped at: Completed 01-01-PLAN.md
+Last session: 2026-02-09 11:39
+Stopped at: Completed 01-02-PLAN.md
 Resume file: None
