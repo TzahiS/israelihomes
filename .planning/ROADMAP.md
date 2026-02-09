@@ -31,9 +31,9 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 3 plans
 
 Plans:
-- [ ] 01-01: Implement profile creation with ID verification upload
-- [ ] 01-02: Build secure session management with JWT
-- [ ] 01-03: Display verification badge on user profiles
+- [ ] 01-01-PLAN.md — Profile creation with ID verification upload
+- [ ] 01-02-PLAN.md — Secure session management with JWT
+- [ ] 01-03-PLAN.md — Verification badge display on user profiles
 
 ### Phase 2: Listing Creation System
 **Goal**: Enable users to create comprehensive home listings with exchange options
