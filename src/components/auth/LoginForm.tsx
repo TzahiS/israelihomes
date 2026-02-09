@@ -20,6 +20,7 @@ export default function LoginForm() {
   const searchParams = useSearchParams()
   const returnUrl = searchParams.get('returnUrl')
   const verified = searchParams.get('verified')
+  const oauthError = searchParams.get('error')
 
   const [formData, setFormData] = useState<FormData>({
     email: '',
@@ -29,6 +30,17 @@ export default function LoginForm() {
   const [errors, setErrors] = useState<FormErrors>({})
   const [isLoading, setIsLoading] = useState(false)
   const [showVerificationMessage, setShowVerificationMessage] = useState(false)
+
+  // Map OAuth error codes to user-friendly messages
+  const getOAuthErrorMessage = (error: string) => {
+    const errorMessages: Record<string, string> = {
+      Configuration: 'OAuth configuration error. Please contact support or try signing in with email and password.',
+      AccessDenied: 'Access was denied. Please try again or use email and password to sign in.',
+      Verification: 'Unable to verify your account. Please try again.',
+      Default: 'Authentication failed. Please try again or use email and password to sign in.',
+    }
+    return errorMessages[error] || errorMessages.Default
+  }
 
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {}
@@ -120,6 +132,14 @@ export default function LoginForm() {
       <p className="text-gray-600 text-center mb-6">
         Sign in to your Israeli Homes account
       </p>
+
+      {/* OAuth error message */}
+      {oauthError && (
+        <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded mb-4">
+          <p className="font-medium mb-1">Sign-in failed</p>
+          <p className="text-sm">{getOAuthErrorMessage(oauthError)}</p>
+        </div>
+      )}
 
       {/* Email verification success message */}
       {verified === 'true' && (
